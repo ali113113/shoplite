@@ -30,22 +30,119 @@
         <div class="w-full flex justify-between items-center">
           <div>
             <span>Showing</span>
-            <span id="start"></span> <span>-</span> <span id="end"></span> of <span  id="total"></span>
+            <span id="start"></span> <span>-</span> <span id="end"></span> of
+            <span id="total"></span>
             <span>results</span>
           </div>
-          <div class="flex justify-center items-center gap-4">
-            <span>Default sorting</span
-            ><span>
+          <div
+            class="relative"
+            id="sortDropdown"
+          >
+            <button
+              type="button"
+              id="sortButton"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              class="flex items-center gap-2 text-ink hover:text-primary transition duration-300"
+            >
+              <span id="sortLabel">Default sorting</span>
               <svg class="search h-4 w-4 rotate-90">
-                <use xlink:href="#alt-arrow-right-outline"></use></svg
-            ></span>
+                <use xlink:href="#alt-arrow-right-outline"></use>
+              </svg>
+            </button>
+
+            <ul
+              id="sortList"
+              role="listbox"
+              class="hidden absolute right-0 top-full mt-2 w-56 z-20 rounded-md border border-line bg-white p-2 shadow-md"
+            >
+              <li
+                role="option"
+                data-sort="default"
+                class="sort-option cursor-pointer rounded px-3 py-2 hover:bg-gray-100"
+              >
+                Default sorting
+              </li>
+              <li
+                role="option"
+                data-sort="name-asc"
+                class="sort-option cursor-pointer rounded px-3 py-2 hover:bg-gray-100"
+              >
+                Name (A - Z)
+              </li>
+              <li
+                role="option"
+                data-sort="name-desc"
+                class="sort-option cursor-pointer rounded px-3 py-2 hover:bg-gray-100"
+              >
+                Name (Z - A)
+              </li>
+              <li
+                role="option"
+                data-sort="price-asc"
+                class="sort-option cursor-pointer rounded px-3 py-2 hover:bg-gray-100"
+              >
+                Price (Low-High)
+              </li>
+              <li
+                role="option"
+                data-sort="price-desc"
+                class="sort-option cursor-pointer rounded px-3 py-2 hover:bg-gray-100"
+              >
+                Price (High-Low)
+              </li>
+              <li
+                role="option"
+                data-sort="rating-desc"
+                class="sort-option cursor-pointer rounded px-3 py-2 hover:bg-gray-100"
+              >
+                Rating (Highest)
+              </li>
+              <li
+                role="option"
+                data-sort="rating-asc"
+                class="sort-option cursor-pointer rounded px-3 py-2 hover:bg-gray-100"
+              >
+                Rating (Lowest)
+              </li>
+              <li
+                role="option"
+                data-sort="discount-desc"
+                class="sort-option cursor-pointer rounded px-3 py-2 hover:bg-gray-100"
+              >
+                Discount (Biggest)
+              </li>
+              <li
+                role="option"
+                data-sort="discount-asc"
+                class="sort-option cursor-pointer rounded px-3 py-2 hover:bg-gray-100"
+              >
+                Discount (Smallest)
+              </li>
+            </ul>
           </div>
         </div>
-        <div id="shopMainContainer" class="w-full flex items-start justify-between gap-4 flex-wrap"></div>
-        <div id="pageNumber" class="flex justify-between items-center gap-5 py-10">
-          <button id="prevPage" class="text-ink hover:text-primary transition duration-300 ease-in-out">Prev</button>
+        <div
+          id="shopMainContainer"
+          class="w-full flex items-start justify-between gap-4 flex-wrap"
+        ></div>
+        <div
+          id="pageNumber"
+          class="flex justify-between items-center gap-5 py-10"
+        >
+          <button
+            id="prevPage"
+            class="text-ink hover:text-primary transition duration-300 ease-in-out"
+          >
+            Prev
+          </button>
           <!-- <div id="" class="flex justify-evenly items-center"></div>    -->
-          <button id="nextPage" class="text-ink hover:text-primary transition duration-300 ease-in-out">Next</button>
+          <button
+            id="nextPage"
+            class="text-ink hover:text-primary transition duration-300 ease-in-out"
+          >
+            Next
+          </button>
         </div>
       </div>
       <div class="w-1/5 flex flex-col justify-between items-center gap-15">
@@ -54,6 +151,7 @@
         >
           <input
             type="text"
+            id="searchInput"
             class="w-3/5 outline-none border-none focus:placeholder-transparent ps-3"
             placeholder="Search"
           />
@@ -84,105 +182,10 @@
             "
           ></div>
         </div>
-        <div class="w-full">
-          <ul>
-            <li>
-              <a
-                href="#"
-                class="hover:text-primary transition duration-300 ease-in-out"
-                >All</a
-              >
-            </li>
-            <li>
-              <a
-                href="#"
-                class="hover:text-primary transition duration-300 ease-in-out"
-                >Phones</a
-              >
-            </li>
-            <li>
-              <a
-                href="#"
-                class="hover:text-primary transition duration-300 ease-in-out"
-                >Accessories</a
-              >
-            </li>
-            <li>
-              <a
-                href="#"
-                class="hover:text-primary transition duration-300 ease-in-out"
-                >Tablets</a
-              >
-            </li>
-            <li>
-              <a
-                href="#"
-                class="hover:text-primary transition duration-300 ease-in-out"
-                >Watches</a
-              >
-            </li>
-          </ul>
-        </div>
-        <div class="w-full">
-          <h3 class="uppercase text-ink mb-3">Tags</h3>
-          <div
-            class="flex-1 h-4 min-w-0"
-            style="
-              background: repeating-linear-gradient(
-                110deg,
-                transparent 0 5px,
-                #e3e3e3 5px 7px,
-                transparent 7px 12px
-              );
-            "
-          ></div>
-        </div>
-        <div class="w-full">
-          <ul>
-            <li>
-              <a
-                href="#"
-                class="hover:text-primary transition duration-300 ease-in-out"
-                >White</a
-              >
-            </li>
-            <li>
-              <a
-                href="#"
-                class="hover:text-primary transition duration-300 ease-in-out"
-                >Cheap</a
-              >
-            </li>
-            <li>
-              <a
-                href="#"
-                class="hover:text-primary transition duration-300 ease-in-out"
-                >Mobile</a
-              >
-            </li>
-            <li>
-              <a
-                href="#"
-                class="hover:text-primary transition duration-300 ease-in-out"
-                >Modern</a
-              >
-            </li>
-          </ul>
-        </div>
-        <div class="w-full">
-          <h3 class="uppercase text-ink mb-3">Brands</h3>
-          <div
-            class="flex-1 h-4 min-w-0"
-            style="
-              background: repeating-linear-gradient(
-                110deg,
-                transparent 0 5px,
-                #e3e3e3 5px 7px,
-                transparent 7px 12px
-              );
-            "
-          ></div>
-        </div>
+        <div class="w-full"><ul id="categoryList"></ul></div>
+        <div class="w-full"><ul id="tagList"></ul></div>
+        <div class="w-full"><ul id="brandList"></ul></div>
+        <div class="w-full"><ul id="priceList"></ul></div>
         <div class="w-full">
           <ul>
             <li>
@@ -209,7 +212,7 @@
           </ul>
         </div>
         <div class="w-full">
-          <h3 class="uppercase text-ink mb-3">Filter by pric</h3>
+          <h3 class="uppercase text-ink mb-3">Filter by price</h3>
           <div
             class="flex-1 h-4 min-w-0"
             style="
