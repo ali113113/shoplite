@@ -74,3 +74,7 @@ const customersReviews = new Swiper(".customersReviews", {
     },
   },
 });
+
+window.swiperHero = swiperHero;
+window.swiperBestSellingItems = swiperBestSellingItems;
+window.customersReviews = customersReviews;
