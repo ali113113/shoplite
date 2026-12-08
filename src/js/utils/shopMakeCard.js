@@ -8,6 +8,7 @@ const DOM = {
   prevBtn: document.querySelector("#prevPage"),
   pageNumber: document.querySelector("#pageNumber"),
   sortDropdown: document.querySelector("#sortDropdown"),
+  sortLabel: document.querySelector("#sortLabel"),
   total: document.querySelector("#total"),
   start: document.querySelector("#start"),
   end: document.querySelector("#end"),
@@ -154,8 +155,11 @@ const getProducts = async () => {
 };
 
 const loadItems = async () => {
+  if (window.ShopLiteStore) {
+    state.items = await window.ShopLiteStore.getAllProducts();
+    return;
+  }
   const result = await getProducts();
-  
   state.items = result.flatMap((elem) => elem.products);
 };
 //  دوتا بحش جدا هست اولی اینکه چک میکنه توی کش دیتا ها رو داریم اگه اره از اونجا برمیگردونه اگه نه درخواست میدع و بخش دوم  همه محصولات رو توی ارری استد و بخش ایتمز میزاره و همه رو از 4 تا یه یه ارری میزاره چون 4 درخواست 4 ارری میداد
@@ -249,29 +253,87 @@ const updateButtons = () => {
 // ==========================================
 
 const renderProducts = (products) => {
+  const store = window.ShopLiteStore;
   DOM.container.innerHTML = "";
   if (products.length === 0) {
-    DOM.container.innerHTML = `<p class="w-full text-center py-20">No products found.</p>`;
+    DOM.container.innerHTML = `<p class="col-span-full text-center py-20 text-muted">No products found.</p>`;
     return;
   }
-  products.forEach((product) => {
-    DOM.container.innerHTML += `
-      <div class="flex flex-col justify-center items-center w-1/5 gap-6 p-1 sm:p-2 lg:p-4 xl:p-6 border border-line rounded-md">
 
-        <img
-          src="${product.thumbnail}"
-          alt="${product.title}"
-        />
+  DOM.container.innerHTML = products
+    .map((product) => {
+      const oldPrice = store
+        ? store.getOriginalPrice(product.price, product.discountPercentage)
+        : null;
+      const inWish = store ? store.isInWishlist(product.id) : false;
+      return `
+        <div class="group flex flex-col justify-between gap-3 p-5 border border-line rounded-md bg-surface hover:border-primary transition">
+          <div class="relative h-48 w-full flex items-center justify-center overflow-hidden rounded bg-soft/30">
+            <a href="product.html?id=${product.id}" class="w-full h-full flex items-center justify-center p-2">
+              <img
+                src="${product.thumbnail}"
+                alt="${product.title}"
+                class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300"
+              />
+            </a>
+            <div class="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition duration-300 z-10">
+              <button
+                type="button"
+                data-shop-cart="${product.id}"
+                aria-label="Add ${product.title} to cart"
+                class="p-2.5 rounded-full bg-ink text-surface hover:bg-primary transition shadow-md cursor-pointer"
+              >
+                <svg class="w-4 h-4"><use href="#cart-outline"></use></svg>
+              </button>
+              <button
+                type="button"
+                data-shop-wishlist="${product.id}"
+                aria-label="Toggle ${product.title} in wishlist"
+                class="p-2.5 rounded-full ${inWish ? "bg-primary text-on-primary" : "bg-ink text-surface"} hover:bg-primary hover:text-on-primary transition shadow-md cursor-pointer"
+              >
+                <svg class="w-4 h-4"><use href="#heart"></use></svg>
+              </button>
+            </div>
+          </div>
 
-        <p>${product.title}</p>
+          <div class="flex flex-col items-center gap-2 text-center pt-1">
+            <a href="product.html?id=${product.id}" class="text-base font-normal text-ink hover:text-primary transition line-clamp-1">${product.title}</a>
+            ${store ? store.renderStars(product.rating, "w-4 h-4") : ""}
+            <div class="flex items-center justify-center gap-2">
+              <span class="text-primary font-normal">${store ? store.formatPrice(product.price) : `$${product.price}`}</span>
+              ${oldPrice ? `<del class="text-xs text-muted">${store.formatPrice(oldPrice)}</del>` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
 
-        <span class="text-primary">
-          $${product.price}
-        </span>
+  if (store) {
+    DOM.container.querySelectorAll("[data-shop-cart]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const product = state.items.find(
+          (x) => x.id === Number(btn.dataset.shopCart),
+        );
+        if (product) store.addToCart(product, 1);
+      });
+    });
 
-      </div>
-    `;
-  });
+    DOM.container.querySelectorAll("[data-shop-wishlist]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const product = state.items.find(
+          (x) => x.id === Number(btn.dataset.shopWishlist),
+        );
+        if (product) {
+          const saved = store.toggleWishlist(product);
+          btn.classList.toggle("bg-primary", saved);
+          btn.classList.toggle("text-on-primary", saved);
+          btn.classList.toggle("bg-ink", !saved);
+          btn.classList.toggle("text-surface", !saved);
+        }
+      });
+    });
+  }
 };
 
 // ==========================================
@@ -429,6 +491,9 @@ const initEvents = () => {
     if (!option) return;
 
     state.sortKey = option.dataset.sort;
+    if (DOM.sortLabel) {
+      DOM.sortLabel.textContent = option.textContent.trim();
+    }
     updateVisibleItems();
     state.currentPage = 1;
     showPage();
@@ -453,9 +518,26 @@ const initEvents = () => {
 // 13. INITIALIZATION
 // راه‌اندازی اولیه برنامه
 // ==========================================
+const applyUrlParams = () => {
+  const params = new URLSearchParams(window.location.search);
+  const categoryParam = params.get("category");
+  const searchParam = params.get("search");
+
+  if (categoryParam) {
+    state.filters.category = categoryParam;
+  }
+  if (searchParam) {
+    state.filters.search = searchParam.trim().toLowerCase();
+    if (DOM.searchInput) {
+      DOM.searchInput.value = searchParam;
+    }
+  }
+};
+
 const init = async () => {
   try {
     await loadItems();
+    applyUrlParams();
     updateVisibleItems();
     renderSidebar();
     showPage();
