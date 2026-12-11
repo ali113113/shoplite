@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopLite - Product Details</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="node_modules/@fontsource-variable/outfit/index.css"
+    />
+    <link rel="stylesheet" href="src/css/output.css" />
+    <style>
+      .product-tab-btn[aria-selected="true"] {
+        color: var(--color-primary);
+      }
+      .product-tab-btn[aria-selected="true"]::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0;
+        border-block-end: 2px solid var(--color-primary);
+      }
+      .slash-divider {
+        height: 14px;
+        width: 100%;
+        background: repeating-linear-gradient(
+          110deg,
+          transparent 0 5px,
+          #999 5px 7px,
+          transparent 7px 12px
+        );
+      }
+    </style>
+  </head>
+  <body class="font-body bg-surface text-[18px] font-extralight text-ink">
+    <site-svg></site-svg>
+    <site-header></site-header>
+
+    <main id="productPageMain" class="px-4 sm:px-8 lg:px-16 xl:px-48 py-14 lg:py-20">
+      <!-- Loading / Error State -->
+      <div id="productStatus" class="py-20 text-center text-muted text-xl">
+        Loading product details...
+      </div>
+
+      <!-- Product Main Section -->
+      <section id="productDetailSection" class="hidden grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Gallery -->
+        <div class="lg:col-span-6 flex flex-col-reverse sm:flex-row gap-4">
+          <div
+            id="productThumbs"
+            class="flex sm:flex-col gap-3 overflow-x-auto sm:overflow-y-auto sm:max-h-[520px] shrink-0"
+          ></div>
+          <div
+            class="flex-1 border border-line rounded-xl bg-surface flex items-center justify-center p-6 min-h-[360px] sm:min-h-[500px]"
+          >
+            <img
+              id="productMainImage"
+              src=""
+              alt=""
+              class="max-h-[440px] w-full object-contain"
+            />
+          </div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="lg:col-span-6 flex flex-col gap-5">
+          <div>
+            <h1
+              id="productTitle"
+              class="text-3xl sm:text-5xl font-extralight uppercase tracking-wide text-ink"
+            ></h1>
+            <div class="flex items-center gap-4 mt-3">
+              <span id="productPrice" class="text-3xl font-light text-primary"></span>
+              <del id="productOldPrice" class="text-xl text-muted hidden"></del>
+              <span
+                id="productDiscountBadge"
+                class="hidden px-2.5 py-0.5 text-xs rounded-full bg-primary/10 text-primary font-normal"
+              ></span>
+            </div>
+            <div class="flex items-center gap-2 mt-3">
+              <div id="productRatingStars"></div>
+              <span id="productRatingText" class="text-sm text-muted"></span>
+            </div>
+          </div>
+
+          <p id="productDescription" class="text-base leading-relaxed text-ink/90"></p>
+
+          <div class="slash-divider" aria-hidden="true"></div>
+
+          <!-- Real Product Specs Summary -->
+          <div id="productSpecsQuick" class="grid grid-cols-2 gap-4 text-sm"></div>
+
+          <!-- Stock & Quantity -->
+          <div class="flex flex-col gap-2 pt-1">
+            <span id="productStockLabel" class="text-sm font-normal text-ink"></span>
+            <div class="flex items-center gap-3">
+              <div class="inline-flex items-center border border-line rounded-md overflow-hidden">
+                <button
+                  type="button"
+                  id="qtyMinus"
+                  aria-label="Decrease quantity"
+                  class="px-4 py-2.5 bg-soft hover:bg-line transition text-lg font-normal"
+                >
+                  &minus;
+                </button>
+                <label for="productQtyInput" class="sr-only">Quantity</label>
+                <input
+                  type="number"
+                  id="productQtyInput"
+                  value="1"
+                  min="1"
+                  max="99"
+                  class="w-16 text-center py-2.5 text-base font-normal outline-none bg-surface"
+                />
+                <button
+                  type="button"
+                  id="qtyPlus"
+                  aria-label="Increase quantity"
+                  class="px-4 py-2.5 bg-soft hover:bg-line transition text-lg font-normal"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button
+              type="button"
+              id="orderNowBtn"
+              class="px-9 py-3.5 rounded-full bg-primary text-on-primary uppercase text-sm tracking-wider font-normal hover:opacity-90 transition cursor-pointer"
+            >
+              Order now
+            </button>
+            <button
+              type="button"
+              id="addToCartBtn"
+              class="px-9 py-3.5 rounded-full bg-ink text-surface uppercase text-sm tracking-wider font-normal hover:bg-primary transition cursor-pointer"
+            >
+              Add to cart
+            </button>
+            <button
+              type="button"
+              id="wishlistToggleBtn"
+              aria-label="Toggle wishlist"
+              aria-pressed="false"
+              class="p-3.5 rounded-full bg-ink text-surface hover:bg-primary transition cursor-pointer"
+            >
+              <svg class="w-5 h-5"><use href="#heart"></use></svg>
+            </button>
+          </div>
+
+          <div class="slash-divider" aria-hidden="true"></div>
+
+          <!-- Metadata -->
+          <div class="flex flex-col gap-2 text-sm">
+            <div>
+              <span class="font-normal text-ink">SKU:</span>
+              <span id="productSku" class="text-muted ms-1"></span>
+            </div>
+            <div>
+              <span class="font-normal text-ink">Category:</span>
+              <span id="productCategoryLinks" class="ms-1"></span>
+            </div>
+            <div>
+              <span class="font-normal text-ink">Tags:</span>
+              <span id="productTagLinks" class="ms-1"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product Tabs -->
+      <section id="productTabsSection" class="hidden mt-20">
+        <div
+          role="tablist"
+          aria-label="Product information tabs"
+          class="flex overflow-x-auto border-b border-line gap-6 sm:gap-10"
+        >
+          <button
+            type="button"
+            role="tab"
+            id="tab-desc"
+            aria-selected="true"
+            class="product-tab-btn relative pb-4 text-lg sm:text-xl font-light whitespace-nowrap hover:text-primary transition cursor-pointer"
+          >
+            Description
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-additional"
+            aria-selected="false"
+            class="product-tab-btn relative pb-4 text-lg sm:text-xl font-light whitespace-nowrap hover:text-primary transition cursor-pointer"
+          >
+            Additional information
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-shipping"
+            aria-selected="false"
+            class="product-tab-btn relative pb-4 text-lg sm:text-xl font-light whitespace-nowrap hover:text-primary transition cursor-pointer"
+          >
+            Shipping &amp; Return
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-reviews"
+            aria-selected="false"
+            class="product-tab-btn relative pb-4 text-lg sm:text-xl font-light whitespace-nowrap hover:text-primary transition cursor-pointer"
+          >
+            Reviews (<span id="reviewsTabCount">0</span>)
+          </button>
+        </div>
+
+        <div class="pt-8">
+          <div role="tabpanel" id="panel-desc" aria-labelledby="tab-desc" tabindex="0">
+            <div class="space-y-4 text-base leading-relaxed text-ink/90 max-w-4xl">
+              <h2 class="text-2xl font-light text-ink">Product Description</h2>
+              <p id="tabDescText"></p>
+              <ul id="tabDescBullets" class="list-disc ps-6 space-y-2 text-muted"></ul>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="panel-additional" aria-labelledby="tab-additional" hidden="until-found">
+            <div class="max-w-3xl">
+              <h2 class="text-2xl font-light text-ink mb-4">Product Specifications</h2>
+              <dl id="additionalInfoList" class="divide-y divide-line border-y border-line text-base"></dl>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="panel-shipping" aria-labelledby="tab-shipping" hidden="until-found">
+            <div class="space-y-6 max-w-4xl text-base leading-relaxed">
+              <div>
+                <h3 class="text-xl font-normal text-ink mb-2">Returns Policy</h3>
+                <p id="tabReturnText" class="text-muted"></p>
+              </div>
+              <div>
+                <h3 class="text-xl font-normal text-ink mb-2">Shipping Information</h3>
+                <p id="tabShippingText" class="text-muted"></p>
+              </div>
+              <div>
+                <h3 class="text-xl font-normal text-ink mb-2">Warranty</h3>
+                <p id="tabWarrantyText" class="text-muted"></p>
+              </div>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="panel-reviews" aria-labelledby="tab-reviews" hidden="until-found">
+            <div class="space-y-10">
+              <div id="reviewsList" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+
+              <div class="max-w-2xl pt-4 border-t border-line">
+                <h3 class="text-2xl font-light text-ink mb-2">Add a review</h3>
+                <p class="text-sm text-muted mb-6">
+                  Your email address will not be published. Required fields are marked <span class="text-primary">*</span>
+                </p>
+
+                <form id="addReviewForm" class="space-y-4">
+                  <div>
+                    <span class="block text-sm font-normal mb-2">Your rating <span class="text-primary">*</span></span>
+                    <div id="reviewRatingPicker" class="flex items-center gap-1" role="radiogroup" aria-label="Rating">
+                      <button type="button" data-rate="1" aria-label="1 star" class="p-1 cursor-pointer"><svg class="w-6 h-6 fill-primary"><use href="#star-fill"></use></svg></button>
+                      <button type="button" data-rate="2" aria-label="2 stars" class="p-1 cursor-pointer"><svg class="w-6 h-6 fill-primary"><use href="#star-fill"></use></svg></button>
+                      <button type="button" data-rate="3" aria-label="3 stars" class="p-1 cursor-pointer"><svg class="w-6 h-6 fill-primary"><use href="#star-fill"></use></svg></button>
+                      <button type="button" data-rate="4" aria-label="4 stars" class="p-1 cursor-pointer"><svg class="w-6 h-6 fill-primary"><use href="#star-fill"></use></svg></button>
+                      <button type="button" data-rate="5" aria-label="5 stars" class="p-1 cursor-pointer"><svg class="w-6 h-6 fill-primary"><use href="#star-fill"></use></svg></button>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="reviewerName" class="block text-sm mb-1">Your name <span class="text-primary">*</span></label>
+                      <input
+                        type="text"
+                        id="reviewerName"
+                        name="reviewerName"
+                        required
+                        autocomplete="name"
+                        placeholder="Write your name here *"
+                        class="w-full border border-line rounded-lg px-4 py-3 text-base"
+                      />
+                    </div>
+                    <div>
+                      <label for="reviewerEmail" class="block text-sm mb-1">Your email <span class="text-primary">*</span></label>
+                      <input
+                        type="email"
+                        id="reviewerEmail"
+                        name="reviewerEmail"
+                        required
+                        autocomplete="email"
+                        autocorrect="off"
+                        autocapitalize="none"
+                        spellcheck="false"
+                        placeholder="Write your email here *"
+                        class="w-full border border-line rounded-lg px-4 py-3 text-base"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="reviewerComment" class="block text-sm mb-1">Your review <span class="text-primary">*</span></label>
+                    <textarea
+                      id="reviewerComment"
+                      name="reviewerComment"
+                      required
+                      rows="4"
+                      placeholder="Write your review here *"
+                      class="w-full border border-line rounded-lg px-4 py-3 text-base"
+                    ></textarea>
+                  </div>
+
+                  <button
+                    type="submit"
+                    class="px-10 py-3.5 rounded-full bg-ink text-surface uppercase text-sm tracking-wider hover:bg-primary transition cursor-pointer"
+                  >
+                    Submit
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Related Items -->
+      <section id="relatedItemsSection" class="hidden mt-20">
+        <div class="flex items-center gap-5 mb-8">
+          <h2 class="text-ink font-extralight text-3xl uppercase">Related items</h2>
+          <div class="slash-divider flex-1" aria-hidden="true"></div>
+        </div>
+        <div id="relatedItemsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </section>
+    </main>
+
+    <site-footer></site-footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="node_modules/jquery/dist/jquery.min.js"></script>
+    <script src="src/js/utils/store.js"></script>
+    <script src="src/js/components/svg.js"></script>
+    <script src="src/js/components/header.js"></script>
+    <script src="src/js/components/footer.js"></script>
+    <script src="src/js/utils/swipper.js"></script>
+    <script src="src/js/utils/product.js"></script>
+  </body>
+</html>
