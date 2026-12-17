@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopLite - Contact</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="node_modules/@fontsource-variable/outfit/index.css"
+    />
+    <link rel="stylesheet" href="src/css/output.css" />
+  </head>
+  <body class="font-body bg-surface text-[18px] font-extralight text-ink">
+    <site-svg></site-svg>
+    <site-header></site-header>
+
+    <!-- Hero / Breadcrumb -->
+    <section
+      class="bg-[url('/public/assets/images/banners/banner-image-bg.jpg')] bg-cover bg-center py-20 px-4 text-center"
+    >
+      <h1 class="text-4xl sm:text-6xl font-extralight uppercase tracking-wide text-ink">
+        Contact
+      </h1>
+      <nav aria-label="Breadcrumb" class="mt-3 text-base text-muted">
+        <a href="index.html" class="hover:text-primary transition">Home</a>
+        <span class="mx-2">&gt;</span>
+        <span class="text-ink">Contact</span>
+      </nav>
+    </section>
+
+    <!-- Contact Info & Form -->
+    <section class="px-4 sm:px-8 lg:px-16 xl:px-48 py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <!-- Left Info -->
+        <div class="lg:col-span-5 flex flex-col gap-8">
+          <div>
+            <h2 class="text-3xl font-extralight uppercase text-ink mb-2">
+              Contact info
+            </h2>
+            <p class="text-base text-muted">
+              Tortor dignissim convallis aenean et tortor at risus viverra adipiscing.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-base">
+            <div class="space-y-2">
+              <h3 class="text-xl uppercase font-normal underline text-ink">Office</h3>
+              <p class="text-muted">730 Glenstone Ave 65802, Springfield, US</p>
+              <p><a href="tel:+123987321" class="text-muted hover:text-primary transition">+123 987 321</a></p>
+              <p><a href="tel:+123123654" class="text-muted hover:text-primary transition">+123 123 654</a></p>
+              <p><a href="mailto:info@yourinfo.com" class="text-muted hover:text-primary transition">info@yourinfo.com</a></p>
+            </div>
+            <div class="space-y-2">
+              <h3 class="text-xl uppercase font-normal underline text-ink">Management</h3>
+              <p class="text-muted">730 Glenstone Ave 65802, Springfield, US</p>
+              <p><a href="tel:+123987321" class="text-muted hover:text-primary transition">+123 987 321</a></p>
+              <p><a href="tel:+123123654" class="text-muted hover:text-primary transition">+123 123 654</a></p>
+              <p><a href="mailto:info@yourinfo.com" class="text-muted hover:text-primary transition">info@yourinfo.com</a></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Form -->
+        <div class="lg:col-span-7">
+          <h2 class="text-3xl font-extralight uppercase text-ink mb-2">
+            Any questions?
+          </h2>
+          <p class="text-base text-muted mb-6">
+            Use the form below to get in touch with us.
+          </p>
+
+          <form id="contactForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="contactName" class="block text-sm mb-1">Name <span class="text-primary">*</span></label>
+                <input
+                  type="text"
+                  id="contactName"
+                  name="name"
+                  required
+                  autocomplete="name"
+                  placeholder="Write your name here *"
+                  class="w-full border border-line rounded-lg px-4 py-3 text-base"
+                />
+              </div>
+              <div>
+                <label for="contactEmail" class="block text-sm mb-1">Email <span class="text-primary">*</span></label>
+                <input
+                  type="email"
+                  id="contactEmail"
+                  name="email"
+                  required
+                  autocomplete="email"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  placeholder="Write your email here *"
+                  class="w-full border border-line rounded-lg px-4 py-3 text-base"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="contactPhone" class="block text-sm mb-1">Phone number</label>
+              <input
+                type="tel"
+                id="contactPhone"
+                name="phone"
+                autocomplete="tel"
+                placeholder="Phone number"
+                class="w-full border border-line rounded-lg px-4 py-3 text-base"
+              />
+            </div>
+
+            <div>
+              <label for="contactSubject" class="block text-sm mb-1">Subject</label>
+              <input
+                type="text"
+                id="contactSubject"
+                name="subject"
+                placeholder="Write your subject here"
+                class="w-full border border-line rounded-lg px-4 py-3 text-base"
+              />
+            </div>
+
+            <div>
+              <label for="contactMessage" class="block text-sm mb-1">Message <span class="text-primary">*</span></label>
+              <textarea
+                id="contactMessage"
+                name="message"
+                required
+                rows="4"
+                placeholder="Write your message here *"
+                class="w-full border border-line rounded-lg px-4 py-3 text-base"
+              ></textarea>
+            </div>
+
+            <div id="contactStatus" role="status" aria-live="polite" class="hidden text-sm text-green-700 font-normal"></div>
+
+            <button
+              type="submit"
+              class="px-10 py-3.5 rounded-full bg-ink text-surface uppercase text-sm tracking-wider hover:bg-primary transition cursor-pointer"
+            >
+              Submit
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Stores -->
+    <section class="px-4 sm:px-8 lg:px-16 xl:px-48 py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6">
+          <img
+            src="public/assets/images/products/insta-item1.jpg"
+            alt="Our Stores"
+            class="w-full h-[360px] object-cover rounded-xl border border-line"
+          />
+        </div>
+        <div class="lg:col-span-6 space-y-6">
+          <div>
+            <h2 class="text-3xl font-extralight uppercase text-ink mb-2">Our stores</h2>
+            <p class="text-base text-muted">
+              You can also directly buy products from our stores.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-base">
+            <div class="space-y-1.5">
+              <h3 class="text-xl uppercase font-normal underline text-ink">USA</h3>
+              <p class="text-muted">730 Glenstone Ave 65802, US</p>
+              <p class="text-muted">+123 666 777 88</p>
+              <p class="text-muted">info@yourinfo.com</p>
+            </div>
+            <div class="space-y-1.5">
+              <h3 class="text-xl uppercase font-normal underline text-ink">France</h3>
+              <p class="text-muted">13 Rue Montmartre 75001, Paris, France</p>
+              <p class="text-muted">+123 222 333 44</p>
+              <p class="text-muted">info@yourinfo.com</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <site-footer></site-footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="node_modules/jquery/dist/jquery.min.js"></script>
+    <script src="src/js/utils/store.js"></script>
+    <script src="src/js/components/svg.js"></script>
+    <script src="src/js/components/header.js"></script>
+    <script src="src/js/components/footer.js"></script>
+    <script src="src/js/utils/swipper.js"></script>
+    <script>
+      document.getElementById("contactForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const status = document.getElementById("contactStatus");
+        status.textContent = "Thank you! Your message has been sent.";
+        status.classList.remove("hidden");
+        e.target.reset();
+        window.ShopLiteStore?.showToast("Message sent successfully");
+      });
+    </script>
+  </body>
+</html>
