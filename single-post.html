@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopLite - Article</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="node_modules/@fontsource-variable/outfit/index.css"
+    />
+    <link rel="stylesheet" href="src/css/output.css" />
+  </head>
+  <body class="font-body bg-surface text-[18px] font-extralight text-ink">
+    <site-svg></site-svg>
+    <site-header></site-header>
+
+    <main class="px-4 sm:px-8 lg:px-16 xl:px-48 py-14 lg:py-20">
+      <div id="postStatus" class="py-16 text-center text-muted text-xl">
+        Loading article...
+      </div>
+
+      <article id="singlePostContent" class="hidden max-w-4xl mx-auto space-y-8">
+        <!-- Breadcrumb & Meta -->
+        <div class="space-y-3">
+          <nav aria-label="Breadcrumb" class="text-sm text-muted">
+            <a href="index.html" class="hover:text-primary transition">Home</a>
+            <span class="mx-2">&gt;</span>
+            <a href="blogs.html" class="hover:text-primary transition">Blog</a>
+            <span class="mx-2">&gt;</span>
+            <span id="postBreadcrumbTitle" class="text-ink"></span>
+          </nav>
+
+          <div class="flex flex-wrap items-center gap-3 text-sm">
+            <span id="postCategoryBadge" class="px-3 py-1 rounded bg-primary text-on-primary uppercase text-xs"></span>
+            <span id="postBrandText" class="text-muted"></span>
+            <span class="text-muted">&bull;</span>
+            <div id="postRatingStars"></div>
+          </div>
+
+          <h1 id="postTitle" class="text-3xl sm:text-5xl font-extralight uppercase text-ink leading-tight"></h1>
+        </div>
+
+        <!-- Featured Product Image -->
+        <div class="border border-line rounded-xl bg-soft/40 p-8 flex items-center justify-center min-h-[340px]">
+          <img id="postImage" src="" alt="" class="max-h-[400px] w-full object-contain" />
+        </div>
+
+        <!-- Article Body & Product Specs -->
+        <div class="space-y-6 text-base leading-relaxed text-ink/90">
+          <p id="postDescription" class="text-lg"></p>
+
+          <div class="border border-line rounded-xl p-6 bg-soft/30 space-y-4">
+            <h2 class="text-xl font-normal uppercase text-ink">Key Product Highlights</h2>
+            <dl id="postSpecsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm"></dl>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a
+              id="postProductLink"
+              href="product.html"
+              class="px-8 py-3.5 rounded-full bg-primary text-on-primary uppercase text-sm tracking-wider hover:opacity-90 transition"
+            >
+              View Product Details
+            </a>
+            <button
+              type="button"
+              id="postAddToCartBtn"
+              class="px-8 py-3.5 rounded-full bg-ink text-surface uppercase text-sm tracking-wider hover:bg-primary transition cursor-pointer"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Customer Comments from DummyJSON -->
+        <section class="pt-10 border-t border-line space-y-6">
+          <h2 class="text-2xl font-light uppercase text-ink">
+            Reader &amp; Buyer Reviews (<span id="postReviewsCount">0</span>)
+          </h2>
+          <div id="postReviewsList" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+        </section>
+
+        <!-- Related Posts -->
+        <section class="pt-10 border-t border-line space-y-6">
+          <h2 class="text-2xl font-light uppercase text-ink">Related Posts</h2>
+          <div id="relatedPostsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-6"></div>
+        </section>
+      </article>
+    </main>
+
+    <site-footer></site-footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="node_modules/jquery/dist/jquery.min.js"></script>
+    <script src="src/js/utils/store.js"></script>
+    <script src="src/js/components/svg.js"></script>
+    <script src="src/js/components/header.js"></script>
+    <script src="src/js/components/footer.js"></script>
+    <script src="src/js/utils/swipper.js"></script>
+    <script src="src/js/utils/singlePost.js"></script>
+  </body>
+</html>
