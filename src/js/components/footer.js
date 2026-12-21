@@ -2,7 +2,7 @@ class Footer extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
     <section
-      class="px-48 py-10 flex flex-col justify-center gap-10 overflow-hidden"
+      class="px-4 sm:px-8 lg:px-16 xl:px-48 py-10 flex flex-col justify-center gap-10 overflow-hidden"
     >
       <div class="flex gap-5 overflow-hidden items-center">
         <h2 class="text-ink font-extralight text-3xl uppercase">
@@ -20,162 +20,12 @@ class Footer extends HTMLElement {
           "
         ></div>
       </div>
-      <div class="overflow-hidden">
+      <div class="overflow-hidden relative">
         <div class="swiper customersReviews overflow-hidden h-full w-full">
-          <div class="swiper-wrapper">
+          <div id="footerCustomerReviews" class="swiper-wrapper">
             <div class="swiper-slide">
-              <div class="border border-line rounded-lg p-12">
-                <blockquote class="text-ink">
-                  “I stumbled upon this tech store while searching for a new
-                  laptop, and I couldn't be happier with my experience! The
-                  staff was incredibly knowledgeable and guided me through the
-                  process of choosing the perfect device for my needs. Highly
-                  recommended!”
-                </blockquote>
-                <div
-                  class="rating text-primary flex justify-start items-center gap-1 mt-5"
-                >
-                  <svg class="star star-fill w-3.75 h-3.75">
-                    <use xlink:href="#star-fill"></use>
-                  </svg>
-                  <svg class="star star-fill w-3.75 h-3.75">
-                    <use xlink:href="#star-fill"></use>
-                  </svg>
-                  <svg class="star star-fill w-3.75 h-3.75">
-                    <use xlink:href="#star-fill"></use>
-                  </svg>
-                  <svg class="star star-fill w-3.75 h-3.75">
-                    <use xlink:href="#star-fill"></use>
-                  </svg>
-                  <svg class="star star-fill w-3.75 h-3.75">
-                    <use xlink:href="#star-fill"></use>
-                  </svg>
-                </div>
-                <h5 class="mt-1 font-normal text-ink">Emma Chamberlin</h5>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div class="border border-line rounded-lg p-12">
-                <blockquote class="text-ink">
-                  “I stumbled upon this tech store while searching for a new
-                  laptop, and I couldn't be happier with my experience! The
-                  staff was incredibly knowledgeable and guided me through the
-                  process of choosing the perfect device for my needs. Highly
-                  recommended!”
-                </blockquote>
-                <div
-                  class="rating text-primary flex justify-start items-center gap-1 mt-5"
-                >
-                  <svg class="star star-fill w-3.75 h-3.75">
-                    <use xlink:href="#star-fill"></use>
-                  </svg>
-                  <svg class="star star-fill w-3.75 h-3.75">
-                    <use xlink:href="#star-fill"></use>
-                  </svg>
-                  <svg class="star star-fill w-3.75 h-3.75">
-                    <use xlink:href="#star-fill"></use>
-                  </svg>
-                  <svg class="star star-fill w-3.75 h-3.75">
-                    <use xlink:href="#star-fill"></use>
-                  </svg>
-                  <svg class="star star-fill w-3.75 h-3.75">
-                    <use xlink:href="#star-fill"></use>
-                  </svg>
-                </div>
-                <h5 class="mt-1 font-normal text-ink">Emma Chamberlin</h5>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div class="border border-line rounded-lg p-12">
-                <blockquote class="text-ink">
-                  “I stumbled upon this tech store while searching for a new
-                  laptop, and I couldn't be happier with my experience! The
-                  staff was incredibly knowledgeable and guided me through the
-                  process of choosing the perfect device for my needs. Highly
-                  recommended!”
-                </blockquote>
-                <div
-                  class="rating text-primary flex justify-start items-center gap-1 mt-5"
-                >
-                  <svg class="star star-fill w-3.75 h-3.75">
-                    <use xlink:href="#star-fill"></use>
-                  </svg>
-                  <svg class="star star-fill w-3.75 h-3.75">
-                    <use xlink:href="#star-fill"></use>
-                  </svg>
-                  <svg class="star star-fill w-3.75 h-3.75">
-                    <use xlink:href="#star-fill"></use>
-                  </svg>
-                  <svg class="star star-fill w-3.75 h-3.75">
-                    <use xlink:href="#star-fill"></use>
-                  </svg>
-                  <svg class="star star-fill w-3.75 h-3.75">
-                    <use xlink:href="#star-fill"></use>
-                  </svg>
-                </div>
-                <h5 class="mt-1 font-normal text-ink">Emma Chamberlin</h5>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div class="border border-line rounded-lg p-12">
-                <blockquote class="text-ink">
-                  “I stumbled upon this tech store while searching for a new
-                  laptop, and I couldn't be happier with my experience! The
-                  staff was incredibly knowledgeable and guided me through the
-                  process of choosing the perfect device for my needs. Highly
-                  recommended!”
-                </blockquote>
-                <div
-                  class="rating text-primary flex justify-start items-center gap-1 mt-5"
-                >
-                  <svg class="star star-fill w-3.75 h-3.75">
-                    <use xlink:href="#star-fill"></use>
-                  </svg>
-                  <svg class="star star-fill w-3.75 h-3.75">
-                    <use xlink:href="#star-fill"></use>
-                  </svg>
-                  <svg class="star star-fill w-3.75 h-3.75">
-                    <use xlink:href="#star-fill"></use>
-                  </svg>
-                  <svg class="star star-fill w-3.75 h-3.75">
-                    <use xlink:href="#star-fill"></use>
-                  </svg>
-                  <svg class="star star-fill w-3.75 h-3.75">
-                    <use xlink:href="#star-fill"></use>
-                  </svg>
-                </div>
-                <h5 class="mt-1 font-normal text-ink">Emma Chamberlin</h5>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div class="border border-line rounded-lg p-12">
-                <blockquote class="text-ink">
-                  “I stumbled upon this tech store while searching for a new
-                  laptop, and I couldn't be happier with my experience! The
-                  staff was incredibly knowledgeable and guided me through the
-                  process of choosing the perfect device for my needs. Highly
-                  recommended!”
-                </blockquote>
-                <div
-                  class="rating text-primary flex justify-start items-center gap-1 mt-5"
-                >
-                  <svg class="star star-fill w-3.75 h-3.75">
-                    <use xlink:href="#star-fill"></use>
-                  </svg>
-                  <svg class="star star-fill w-3.75 h-3.75">
-                    <use xlink:href="#star-fill"></use>
-                  </svg>
-                  <svg class="star star-fill w-3.75 h-3.75">
-                    <use xlink:href="#star-fill"></use>
-                  </svg>
-                  <svg class="star star-fill w-3.75 h-3.75">
-                    <use xlink:href="#star-fill"></use>
-                  </svg>
-                  <svg class="star star-fill w-3.75 h-3.75">
-                    <use xlink:href="#star-fill"></use>
-                  </svg>
-                </div>
-                <h5 class="mt-1 font-normal text-ink">Emma Chamberlin</h5>
+              <div class="border border-line rounded-lg p-8 text-muted">
+                Loading customer reviews...
               </div>
             </div>
           </div>
@@ -183,7 +33,7 @@ class Footer extends HTMLElement {
             <div>
               <button
                 id="customersReviewsPrev"
-                class="z-10 absolute left-0 top-1/2 -translate-y-1/2 p-3 border border-line rounded-lg disabled:opacity-30 disabled:cursor-not-allowed disabled:border-line disabled:text-line"
+                class="z-10 absolute left-0 top-1/2 -translate-y-1/2 p-3 border border-line bg-surface rounded-lg disabled:opacity-30 disabled:cursor-not-allowed disabled:border-line disabled:text-line"
                 type="button"
               >
                 <svg class="search h-8 w-8">
@@ -194,7 +44,7 @@ class Footer extends HTMLElement {
             <div>
               <button
                 id="customersReviewsNext"
-                class="z-10 absolute right-0 top-1/2 -translate-y-1/2 p-3 border border-line rounded-lg disabled:opacity-30 disabled:cursor-not-allowed disabled:border-line disabled:text-line"
+                class="z-10 absolute right-0 top-1/2 -translate-y-1/2 p-3 border border-line bg-surface rounded-lg disabled:opacity-30 disabled:cursor-not-allowed disabled:border-line disabled:text-line"
                 type="button"
               >
                 <svg class="search h-8 w-8">
@@ -207,7 +57,7 @@ class Footer extends HTMLElement {
       </div>
     </section>
        <section
-      class="border-b border-line px-48 py-28 flex flex-col justify-center gap-25 overflow-hidden"
+      class="border-b border-line px-4 sm:px-8 lg:px-16 xl:px-48 py-20 flex flex-col justify-center gap-12 overflow-hidden"
     >
       <div class="flex gap-5 overflow-hidden items-center">
         <h2 class="text-ink font-extralight text-3xl uppercase">
@@ -225,78 +75,8 @@ class Footer extends HTMLElement {
           "
         ></div>
       </div>
-      <div class="w-full flex justify-between items-center gap-5">
-        <div class="relative flex flex-col gap-3 justify-center items-start">
-          <span
-            class="text-surface font-extralight bg-primary p-1 px-2 text-[1rem] absolute top-[-7.5%] left-0"
-            >GADGETS</span
-          >
-          <img
-            class="w-full h-50 object-cover"
-            src="./public/assets/images/products/post-item1.jpg"
-            alt=""
-          />
-          <h3 class="uppercase">5 Must-Have Gadgets for the Modern Home</h3>
-          <p>
-            Dive into the world of cutting-edge technology with our latest blog
-            post, where we highlight five essential gadg
-          </p>
-          <a href="" class="underline hover:text-primary transition duration-300 ease-in-out">Read More</a>
-        </div>
-        <div class="flex flex-col gap-3 justify-center items-start relative">
-          <span
-            class="text-surface font-extralight bg-primary p-1 px-2 text-[1rem] absolute top-[-7.5%] left-0"
-            >GADGETS</span
-          >
-
-          <img
-            class="w-full h-50 object-cover"
-            src="./public/assets/images/products/post-item1.jpg"
-            alt=""
-          />
-          <h3 class="uppercase">5 Must-Have Gadgets for the Modern Home</h3>
-          <p>
-            Dive into the world of cutting-edge technology with our latest blog
-            post, where we highlight five essential gadg
-          </p>
-          <a href="" class="underline hover:text-primary transition duration-300 ease-in-out">Read More</a>
-        </div>
-        <div class="flex flex-col gap-3 justify-center items-start relative">
-          <span
-            class="text-surface font-extralight bg-primary p-1 px-2 text-[1rem] absolute top-[-7.5%] left-0"
-            >GADGETS</span
-          >
-
-          <img
-            class="w-full h-50 object-cover"
-            src="./public/assets/images/products/post-item1.jpg"
-            alt=""
-          />
-          <h3 class="uppercase">5 Must-Have Gadgets for the Modern Home</h3>
-          <p>
-            Dive into the world of cutting-edge technology with our latest blog
-            post, where we highlight five essential gadg
-          </p>
-          <a href="" class="underline hover:text-primary transition duration-300 ease-in-out">Read More</a>
-        </div>
-        <div class="flex flex-col gap-3 justify-center items-start relative">
-          <span
-            class="text-surface font-extralight bg-primary p-1 px-2 text-[1rem] absolute top-[-7.5%] left-0"
-            >GADGETS</span
-          >
-
-          <img
-            class="w-full h-50 object-cover"
-            src="./public/assets/images/products/post-item1.jpg"
-            alt=""
-          />
-          <h3 class="uppercase">5 Must-Have Gadgets for the Modern Home</h3>
-          <p>
-            Dive into the world of cutting-edge technology with our latest blog
-            post, where we highlight five essential gadg
-          </p>
-          <a href="" class="underline hover:text-primary transition duration-300 ease-in-out">Read More</a>
-        </div>
+      <div id="footerLatestPosts" class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <p class="col-span-full text-muted text-base">Loading latest posts...</p>
       </div>
     </section>
     <section
@@ -533,6 +313,108 @@ class Footer extends HTMLElement {
     </footer>
 
     `;
+    this.loadDynamicSections();
+  }
+
+  async loadDynamicSections() {
+    const store = window.ShopLiteStore;
+    if (!store) return;
+
+    try {
+      const products = await store.getAllProducts();
+
+      // 1. Dynamic Customers Reviews from real product.reviews
+      const reviewsWrap = this.querySelector("#footerCustomerReviews");
+      if (reviewsWrap) {
+        const collected = [];
+        for (const p of products) {
+          for (const rev of p.reviews ?? []) {
+            collected.push({
+              ...rev,
+              productTitle: p.title,
+              productId: p.id,
+            });
+          }
+        }
+
+        const topReviews = collected.slice(0, 9);
+        if (topReviews.length > 0) {
+          reviewsWrap.innerHTML = topReviews
+            .map(
+              (rev) => `
+              <div class="swiper-slide">
+                <div class="border border-line rounded-lg p-8 sm:p-10 h-full flex flex-col justify-between gap-4 bg-surface">
+                  <blockquote class="text-ink text-base leading-relaxed">
+                    &ldquo;${store.escapeHtml(rev.comment)}&rdquo;
+                  </blockquote>
+                  <div>
+                    <div class="mt-3">${store.renderStars(rev.rating, "w-4 h-4")}</div>
+                    <h5 class="mt-2 font-normal text-ink text-base">${store.escapeHtml(rev.reviewerName)}</h5>
+                    <a href="product.html?id=${rev.productId}" class="text-xs text-muted hover:text-primary transition">
+                      on ${store.escapeHtml(rev.productTitle)}
+                    </a>
+                  </div>
+                </div>
+              </div>
+            `,
+            )
+            .join("");
+
+          if (
+            window.customersReviews &&
+            typeof window.customersReviews.update === "function"
+          ) {
+            window.customersReviews.update();
+          }
+        }
+      }
+
+      // 2. Dynamic Latest Posts from real DummyJSON products
+      const postsWrap = this.querySelector("#footerLatestPosts");
+      if (postsWrap) {
+        const picked = [];
+        for (const cat of store.TECH_CATEGORIES) {
+          const match = products.find((p) => p.category === cat);
+          if (match) picked.push(match);
+        }
+        const postProducts = (picked.length >= 4 ? picked : products).slice(0, 4);
+
+        postsWrap.innerHTML = postProducts
+          .map((item) => {
+            const catLabel =
+              store.CATEGORY_LABELS[item.category] ||
+              String(item.category || "").replace("-", " ");
+            return `
+              <article class="relative flex flex-col gap-3 justify-between items-start border border-line rounded-lg p-4 bg-surface hover:border-primary transition">
+                <div class="w-full">
+                  <span class="inline-block text-on-primary font-light bg-primary px-2.5 py-0.5 text-xs uppercase rounded mb-3">
+                    ${store.escapeHtml(catLabel)}
+                  </span>
+                  <a href="single-post.html?id=${item.id}" class="block w-full h-44 bg-soft/40 rounded overflow-hidden flex items-center justify-center p-3 mb-3">
+                    <img
+                      class="max-h-full max-w-full object-contain"
+                      src="${store.escapeHtml(item.thumbnail)}"
+                      alt="${store.escapeHtml(item.title)}"
+                    />
+                  </a>
+                  <h3 class="uppercase text-base font-normal text-ink line-clamp-1 mb-2">
+                    <a href="single-post.html?id=${item.id}" class="hover:text-primary transition">${store.escapeHtml(item.title)}</a>
+                  </h3>
+                  <p class="text-sm text-muted line-clamp-2">
+                    ${store.escapeHtml(item.description)}
+                  </p>
+                </div>
+                <a href="single-post.html?id=${item.id}" class="underline text-sm hover:text-primary transition duration-300 ease-in-out">
+                  Read More
+                </a>
+              </article>
+            `;
+          })
+          .join("");
+      }
+    } catch (err) {
+      console.error("Footer dynamic load error:", err);
+    }
   }
 }
 customElements.define("site-footer", Footer);
